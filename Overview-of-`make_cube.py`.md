@@ -25,9 +25,9 @@ The remaining attributes are things such as keyword headers, or variables that w
 ## `_configure_cube`
 This method will determine the block size (a subset of the full FFI) and the number of blocks to iterate through, based on the input `max_memory` from `__init__`. The largest possible block size, or `max_block_size` is determined by taking the `max_memory` (converted to Bytes from GB) and dividing it by the `slice_size`, which is the # of columns in the image multiplied by the # of FFIs in the batch * 2 * 4. [VERIFY:] We multiply by 2 because each cube will have 2 "layers" (axes): 1 axis dedicated to the science data and 1 axis dedicated to the error data, and then multiply by 4 because there are 4 axes per layer. After this calculation is done, the number of blocks is determined by taking the # of rows in the FFIs and dividing by the `slice_size`, adding 1, and rounding down to the nearest integer ([VERIFY:] we add `1` because `np.int` always rounds down). 
 
-This is also the method that will assign the `template_file` variable. This is the FFI that the cube primary header will copy its header keyword values from. 
-
-This is also the method that will make the cube's primary header. To do this, we copy the primary header keywords and keyword values from the first FFI in the stack, to the cube file's primary header. Extra header keywords are added such as the factory keywords, and lastly, some primary header keywords are populated with the keyword values from the last FFI in the stack. These keywords are `DATE-END` and `TSTOP` for the SPOC FFIs, and `ENDTJD` for TICA FFIs.  
+This is also the method that will assign the `template_file` variable. This is the FFI whose image header keywords are used as the template to initialize the image header table in the later steps. 
+ 
+Lastly, this method also makes the cube's primary header. To do this, we copy the primary header keywords and keyword values from the first FFI in the stack, to the cube file's primary header. Extra header keywords are added such as the factory keywords, and lastly, some primary header keywords are populated with the keyword values from the last FFI in the stack. These keywords are `DATE-END` and `TSTOP` for the SPOC FFIs, and `ENDTJD` for TICA FFIs.  
 
 ## make_cube
 
