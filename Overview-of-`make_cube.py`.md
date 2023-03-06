@@ -29,7 +29,13 @@ This is also the method that will assign the `template_file` variable. This is t
  
 Lastly, this method also makes the cube's primary header. To do this, we copy the primary header keywords and keyword values from the first FFI in the stack, to the cube file's primary header. Extra header keywords are added such as the factory keywords, and lastly, some primary header keywords are populated with the keyword values from the last FFI in the stack. These keywords are `DATE-END` and `TSTOP` for the SPOC FFIs, and `ENDTJD` for TICA FFIs.  
 
-## make_cube
+## `_build_info_table`
+
+## `_write_block`
+
+## `_write_info_table`
+
+## `make_cube`
 
 # TicaCubeFactory 
 
