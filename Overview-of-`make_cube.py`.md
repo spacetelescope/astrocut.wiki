@@ -22,6 +22,11 @@ The attributes `block_size` and `num_blocks` are dependent on the input `max_mem
 
 The remaining attributes are things such as keyword headers, or variables that will be called across multiple functions such as `cube_file`. 
 
+## `_configure_cube`
+This method will determine the block size (a subset of the full FFI) and the number of blocks to iterate through, based on the input `max_memory` from `__init__`. The largest possible block size, or `max_block_size` is determined by taking the `max_memory` (converted to Bytes from GB) and dividing it by the `slice_size`, which is the # of columns in the image * the # of FFIs in the batch * 2 * 4. We multiply by 2 
+
+This is also the method that will assign the `template_file` variable. This is the FFI that the cube primary header will copy its header keyword values from. 
+
 ## make_cube
 
 # TicaCubeFactory 
