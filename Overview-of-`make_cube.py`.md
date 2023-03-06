@@ -2,9 +2,9 @@
 
 The `make_cube.py` script houses two classes: `CubeFactory` and `TicaCubeFactory`. Both of these classes serve to generate a cube from a batch of TESS full frame images (FFIs) that correspond to a TESS sector/camera/CCD observation. There are two different productt (FFI) types that you can generate cubes from that are structurally different, which is why there is one class for each FFI type: `CubeFactory` will allow you to generate a cube from a batch of mission-delivered FFIs (SPOC FFIs) and `TicaCubeFactory` will allow you to generate a cube from a batch of TESS Image CAlibrator FFIs (TICA FFIs). There are advantages to using each type, which are outlined in the TESSCut API documentation. This wiki page will walk you through the `make_cube.py` functionality 
 
-# CubeFactory 
+# `CubeFactory`
 
-This class functionality serves to take in a batch of mission-delivered (SPOC) full frame images and generate a 4-dimensional cube with them, which is then used by `CutoutFactory` to generate a cutout target pixel file for a designated target or set of coordinates. The main method of this class is `make_cube`, which calls upon the other methods to generate the cube and store it into a FITS file. The order upon which `make_cube` calls the methods is as follows: 
+The `CubeFactory` class serves to take in a batch of mission-delivered (SPOC) full frame images and generate a 4-dimensional cube with them, which is then used by `CutoutFactory` to generate a cutout target pixel file for a designated target or set of coordinates. The main method of this class is `make_cube`, which calls upon the other methods to generate the cube and store it into a FITS file. The order upon which `make_cube` calls the methods is as follows: 
 
 1. `__init__`
 2. `_configure_cube`
@@ -15,6 +15,12 @@ This class functionality serves to take in a batch of mission-delivered (SPOC) f
 
 The functionality of each of these methods will be discussed briefly in the sections following. Should there be any questions/comments regarding this wiki page, please file an issue under the `Issues` tab in this repository or contact us through the Archive Help Desk at archive@stsci.edu.
  
+## `__init__`
+This is a standard initialization function within a class that instantiates a certain set of variables as part of the class for future calls later in the code. The `max_memory` argument is the allocated memory (in GB) that can be used when generating the cube. The smaller this number, the longer it will take to generate the cube, but this number will depend on the specifications of your machine. We suggest leaving this at the default 50 GB unless it causes computational errors. 
+
+The attributes `block_size` and `num_blocks` are dependent on the input `max_memory`. This is because the FFIs are not read into the cube all at once, but rather in chunks or "blocks". The block size, and therefore the number of blocks, is calculated from the `max_memory` value. More detail on this will be under `_configure_cube`, where these attributes are assigned values.
+
+The remaining attributes are things such as keyword headers, or variables that will be called across multiple functions such as `cube_file`. 
 
 ## make_cube
 
