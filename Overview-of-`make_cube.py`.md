@@ -39,6 +39,8 @@ Lastly, this method also makes the cube's primary header. To do this, we copy th
 
 # TicaCubeFactory 
 
+The `TicaCubeFactory` architecture reflects `CubeFactory`'s with some minor but notable differences. In the sections below, we will point out some of the differences that are not as straight-forward. For the ones that are, we will just refer you back to its analogous section under `CubeFactory`. 
+
 ## make_cube
 
 ## update_cube
