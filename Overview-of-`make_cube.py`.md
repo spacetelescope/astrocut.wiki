@@ -23,7 +23,7 @@ The attributes `block_size` and `num_blocks` are dependent on the input `max_mem
 The remaining attributes are things such as keyword headers, or variables that will be called across multiple functions such as `cube_file`. 
 
 ## `_configure_cube`
-This method will determine the block size (a subset of the full FFI) and the number of blocks to iterate through, based on the input `max_memory` from `__init__`. The largest possible block size, or `max_block_size` is determined by taking the `max_memory` (converted to Bytes from GB) and dividing it by the `slice_size`, which is the # of columns in the image multiplied by the # of FFIs in the batch * 2 * 4. [VERIFY:] We multiply by 2 because each cube will have 2 "layers" (axes): 1 axis dedicated to the science data and 1 axis dedicated to the error data, and then multiply by 4 because there are approximately 4 bytes per pixel. After this calculation is done, the number of blocks is determined by taking the # of rows in the FFIs and dividing by the `slice_size`, adding 1, and rounding down to the nearest integer ([VERIFY:] we add `1` because `np.int` always rounds down). 
+This method will determine the block size (a subset of the full FFI) and the number of blocks to iterate through, based on the input `max_memory` from `__init__`. The largest possible block size, or `max_block_size` is determined by taking the `max_memory` (converted to Bytes from GB) and dividing it by the `slice_size`, which is the # of columns in the image multiplied by the # of FFIs in the batch `* 2 * 4`. [VERIFY:] We multiply by `2` because each cube will have 2 "layers" (axes): 1 axis dedicated to the science data and 1 axis dedicated to the error data, and then multiply by `4` because there are approximately 4 bytes per pixel. After this calculation is done, the number of blocks is determined by taking the # of rows in the FFIs and dividing by the `slice_size`, adding `1`, and rounding down to the nearest integer ([VERIFY:] we add `1` because `np.int` always rounds down). 
 
 This is also the method that will assign the `template_file` variable. This is the FFI whose image header keywords are used as the template to initialize the image header table in the later steps. 
  
@@ -39,13 +39,20 @@ Once the column objects are defined, they are appended to a `cols` list which is
 
 This method builds the cube file and writes it into a file with the name designated via the `cube_file` argument in the call. It writes in the primary header that was created in the `_configure_cube` step, and initializes the HDU list with just the primary HDU and writes it into the file. It then creates the cube header for the image HDU, first populating the data side of the HDU with an empty cube of size `(100, 100, 10, 2)`, and then populates the header with some keywords defining the dimensions of the cube. 
 
-Next, it expands the files size so that it can accommodate all the FFIs that will be part of the cube. To do this, the total cube size (`cubesize_in_bytes`) must be calculated. The size is calculated by taking the area of any of the FFIs, and multiplying it by 4 which is the estimated byte size of 1 pixel. We add 2880 to this value because FITS requires all blocks to be a multiple of 2880, and then subtract by 1 because [VERIFY:] `numpy` arrays are zero-indexed. All of that is divided by 2880, and then multiplied by 2880 once again. 
+Next, it expands the files size so that it can accommodate all the FFIs that will be part of the cube. To do this, the total cube size (`cubesize_in_bytes`) must be calculated. The size is calculated by taking the area of any of the FFIs, and multiplying it by `4` which is the estimated byte size of `1` pixel. We add `2880` to this value because FITS requires all blocks to be a multiple of `2880`, and then subtract by `1` because [VERIFY:] `numpy` arrays are zero-indexed. All of that is divided by `2880`, and then multiplied by `2880` once again. 
 
 The last step in this method is writing a null byte. It takes the total size in bytes of the cube and seek to the end of the file to write a null byte (`CUBE.write(b'\0')`) because ????
 
 ## `_write_block`
 
-From here we begin the iterating process of writing the FFIs into the cube. The cube file defined 
+From here we begin the iterating process of writing the FFIs into the cube. The cube created with `_build_cube` is opened and fed into `_write_block` along with a few other arguments of interest: 
+
+1. `start_row` and `end_row`, which determine the start and end rows that act as the edges of the block,
+2. `cube_hdu`, which is the cube created in `_build_cube`, that is now being populated with the FFIs
+3. `fill_info_table`, which is set to the boolean `True`, and triggers that the image header table in the third extension (`EXT=2`) gets written out, and 
+4. `verbose`, which will print out updates on the cube-making process when it is set to `True`.
+
+`_write_block` is called within a for-loop, so it's iterated upon a number of times, depending on the number of blocks that are needed to write out the entirety of each FFI into the cube. As such, the `start_row` and `end_row` arguments will change for each iteration. For example: `start_row` will be `0` for the first iteration, then `0 + size of the first block` for the second iteration, and so on, with `end_row` also being updated accordingly. 
 
 ## `_write_info_table`
 
