@@ -58,8 +58,6 @@ From here we begin the iterating process of writing the FFIs into the cube. The 
 
 This method stores the table created in `_build_info_table` into a binary table extension in the cube FITS file. It assigns the correct data type for each column/image header keyword, and builds the table HDU from these columns. The table HDU is then appended to the existing cube file.
 
-## `make_cube`
-
 # TicaCubeFactory 
 
 The `TicaCubeFactory` architecture reflects `CubeFactory`'s with some minor but notable differences. In the sections below, we will point out some of the differences that are not as straight-forward. For the ones that are, we will just refer you back to its analogous section under `CubeFactory`. 
