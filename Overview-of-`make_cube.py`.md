@@ -31,6 +31,10 @@ Lastly, this method also makes the cube's primary header. To do this, we copy th
 
 ## `_build_info_table`
 
+With the template file that is defined in `_configure_cube`, this method sets up the columns of the image header table by making a column for each image header keyword in the FFI (and thus all the FFIs) and assigning it the correct data type. If you ever use `TicaCubeFactory` and receive an `Info Warning: Card too long` message, this is the piece of code that would be the culprit. There is a keyword in the TICA header called `COMMENT` which contains a comment on the TICA processing that may have different lengths depending on the FFI. When the template file chosen for that stack contains a `COMMENT` keyword value string that is shorter than any of the FFIs that follow, this warning message will trigger. It does not appear to clip the `COMMENT` keyword values, so it is not something to worry about currently.
+
+Once the column objects are defined, they are appended to a `cols` list which is then turned into an `astropy.table.Table` object, and assigned to the `info_table` variable.  
+
 ## `_write_block`
 
 ## `_write_info_table`
