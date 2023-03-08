@@ -13,7 +13,7 @@ The `CubeFactory` class serves to take in a batch of mission-delivered (SPOC) fu
 5. `_write_block`
 6. `_write_info_table`
 
-The functionality of each of these methods will be discussed briefly in the sections following. Should there be any questions/comments regarding this wiki page, please file an issue under the `Issues` tab in this repository or contact us through the Archive Help Desk at archive@stsci.edu.
+The functionality of each of these methods will be discussed briefly in the sections following. Should there be any questions/comments regarding this wiki page, please file an issue under the [Issues](https://github.com/spacetelescope/astrocut/issues) tab in this repository or contact us through the Archive Help Desk at archive@stsci.edu.
  
 ## `__init__`
 This is a standard initialization function within a class that instantiates a certain set of variables as part of the class for future calls later in the code. The `max_memory` argument is the allocated memory (in GB) that can be used when generating the cube. The smaller this number, the longer it will take to generate the cube, but this number will depend on the specifications of your machine. We suggest leaving this at the default 50 GB unless it causes computational errors. 
