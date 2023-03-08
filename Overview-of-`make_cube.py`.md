@@ -39,7 +39,9 @@ Once the column objects are defined, they are appended to a `cols` list which is
 
 This method builds the cube file and writes it into a file with the name designated via the `cube_file` argument in the call. It writes in the primary header that was created in the `_configure_cube` step, and initializes the HDU list with just the primary HDU and writes it into the file. It then creates the cube header for the image HDU, first populating the data side of the HDU with an empty cube of size `(100, 100, 10, 2)`, and then populates the header with some keywords defining the dimensions of the cube. 
 
-Lastly, it expands the files size so that it can accommodate all the FFIs that will be part of the cube. To do this, the total cube size (`cubesize_in_bytes`) must be calculated. The size is calculated by taking the area of any of the FFIs, and multiplying it by 4 which is the estimated byte size of 1 pixel. We add 2880 to this value because FITS requires all blocks to be a multiple of 2880, and then subtract by 1 because [VERIFY:] `numpy` arrays are zero-indexed. All of that is divided by 2880, and then multiplied by 2880 once again. 
+Next, it expands the files size so that it can accommodate all the FFIs that will be part of the cube. To do this, the total cube size (`cubesize_in_bytes`) must be calculated. The size is calculated by taking the area of any of the FFIs, and multiplying it by 4 which is the estimated byte size of 1 pixel. We add 2880 to this value because FITS requires all blocks to be a multiple of 2880, and then subtract by 1 because [VERIFY:] `numpy` arrays are zero-indexed. All of that is divided by 2880, and then multiplied by 2880 once again. 
+
+The last step in this method is writing a null byte. It takes the total size in bytes of the cube and seek to the end of the file to write a null byte (`CUBE.write(b'\0')`) because ????
 
 ## `_write_block`
 
