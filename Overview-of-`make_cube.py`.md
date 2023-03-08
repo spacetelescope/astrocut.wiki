@@ -56,7 +56,7 @@ From here we begin the iterating process of writing the FFIs into the cube. The 
 
 ## `_write_info_table`
 
-This method stores the table into a FITS table. Assigns the correct data type for each column/image header keyword, and builds the table HDU from these columns. The table HDU is then appended to the existing cube file.
+This method stores the table created in `_build_info_table` into a binary table extension in the cube FITS file. It assigns the correct data type for each column/image header keyword, and builds the table HDU from these columns. The table HDU is then appended to the existing cube file.
 
 ## `make_cube`
 
