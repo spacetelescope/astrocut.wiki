@@ -70,6 +70,8 @@ The `TicaCubeFactory` class serves to take in a batch of TESS Image CAlibrator (
 | 4           | `_write_block`     | `_update_info_table`|
 | 5           | `_write_info_table`| `_write_info_table` |
 
+As you can see, there is no `_build_cube_file` step under `update_cube` since the existing cube has already been built. Moreover, there is a new method called `update_info_table` which serves to rebuild the image header keyword table with the new FFIs. The table is rebuilt rather than appended-to because of the limitations of working with FITS tables. *There is a strong case for modifying this step in order to improve processing time with `update_cube`*. 
+
 In the sections below, we will go through all the methods under `TicaCubeFactory` and point out some of the differences from `CubeFactory` that are not as straight-forward. For the ones that are, we will just refer you back to their analogous sections under `CubeFactory`. 
 
 ## make_cube
