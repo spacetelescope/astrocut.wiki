@@ -74,6 +74,10 @@ As you can see, there is no `_build_cube_file` step under `update_cube` since th
 
 In the sections below, we will go through all the methods under `TicaCubeFactory` (except `make_cube` and `update_cube`, which mainly call upon the others) and point out some of the differences from `CubeFactory` that are not as straight-forward, but it will not be the same level of detail as the descriptions in `CubeFactory`. For more descriptions of these methods, see the analogous sections under `CubeFactory`. 
 
+## `__init__`
+
+The only notable differences between the initialization of `TicaCubeFactory` and `CubeFactory` are some of the header keyword declarations in the `__init__` for TICA being analogous, but not identical to the SPOC version. For example, the `CAMNUM` and `CCDNUM` TICA keywords are analogous to the SPOC keywords `CAMERA` and `CCD`. There are also some attribute declarations that are helpful for the `update_cube` functionality further down the class. 
+
 ## `_configure_cube`
 
 The main difference between this version of `_configure_cube` is that the header keyword values are taken from the 0th extension, rather than the 1st extension. This is because for TICA FFIs, the actual science data and science-related keywords are stored in the primary HDU rather than on their own in an image HDU. In this method there is also some functionality for updating an already-existing `cube_file`, and adding a header keyword called `HISTORY` to document the iterations a cube file has gone through.
