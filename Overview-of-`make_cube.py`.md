@@ -60,7 +60,9 @@ This method stores the table created in `_build_info_table` into a binary table 
 
 # TicaCubeFactory 
 
-The `TicaCubeFactory` architecture reflects `CubeFactory`'s with some minor but notable differences. In the sections below, we will point out some of the differences that are not as straight-forward. For the ones that are, we will just refer you back to its analogous section under `CubeFactory`. 
+The `TicaCubeFactory` class serves to take in a batch of TESS Image CAlibrator (TICA) full frame images and generate a 4-dimensional cube with them, which is then used by `CutoutFactory` to generate a cutout target pixel file for a designated target or set of coordinates. The architecture for `TicaCubeFactory` reflects `CubeFactory`'s with some minor but notable differences as a result of the difference in file structure between the TICA and SPOC products. Like with `CubeFactory`, the main method of this class is `make_cube`, but there is also an optional method called `update_cube` which serves to update an existing cube file by appending new FFIs to it. This functionality exists because TICA FFIs are delivered several times throughout the course of a sector observation, unlike their SPOC counterparts, which get delivered all at once after the end of the sector cycle.
+
+In the sections below, we will go through all the methods under `TicaCubeFactory` and point out some of the differences from `CubeFactory` that are not as straight-forward. For the ones that are, we will just refer you back to their analogous sections under `CubeFactory`. 
 
 ## make_cube
 
