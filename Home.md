@@ -9,5 +9,3 @@ If you'd like to practice working with the tools discussed in this Wiki, we enco
 If you have any questions/comments on any of the material in the `astrocut` Wiki, please feel free to submit a ticket under the Issues tab of this repository, or reach out to us directly via archive@stsci.edu.
 
 Thank you for your interest in `astrocut`!
-
-# Resources
