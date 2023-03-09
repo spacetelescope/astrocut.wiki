@@ -92,5 +92,8 @@ A notable difference in the TICA version of `_write_block` is that a new header 
 
 ## `_update_info_table` 
 
+This method rebuilds an existing info table with the new FFI information appended to it. This is done by concatenating the original table (`og_table`) with the new-FFIs table created in `_build_info_table`, column by column. Once each column is concatenated to its new version, it is turned into a `Column` object and appended to the `cols` list, which is then turned into an `astropy.table.Table` object that is the newly-assigned `info_table` to be written into the cube file in the next step. 
+
 ## `_write_info_table` 
 
+This has the same functionality as `CubeFactory._write_info_table`.
