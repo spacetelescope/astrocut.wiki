@@ -72,8 +72,25 @@ The `TicaCubeFactory` class serves to take in a batch of TESS Image CAlibrator (
 
 As you can see, there is no `_build_cube_file` step under `update_cube` since the existing cube has already been built. Moreover, there is a new method called `update_info_table` which serves to rebuild the image header keyword table with the new FFIs. The table is rebuilt rather than appended-to because of the limitations of working with FITS tables. *There is a strong case for modifying this step in order to improve processing time with `update_cube`*. 
 
-In the sections below, we will go through all the methods under `TicaCubeFactory` and point out some of the differences from `CubeFactory` that are not as straight-forward. For the ones that are, we will just refer you back to their analogous sections under `CubeFactory`. 
+In the sections below, we will go through all the methods under `TicaCubeFactory` (except `make_cube` and `update_cube`, which mainly call upon the others) and point out some of the differences from `CubeFactory` that are not as straight-forward, but it will not be the same level of detail as the descriptions in `CubeFactory`. For more descriptions of these methods, see the analogous sections under `CubeFactory`. 
 
-## make_cube
+## `_configure_cube`
 
-## update_cube
+The main difference between this version of `_configure_cube` is that the header keyword values are taken from the 0th extension, rather than the 1st extension. This is because for TICA FFIs, the actual science data and science-related keywords are stored in the primary HDU rather than on their own in an image HDU. In this method there is also some functionality for updating an already-existing `cube_file`, and adding a header keyword called `HISTORY` to document the iterations a cube file has gone through.
+
+## `_build_info_table` 
+
+This has the same functionality as `CubeFactory._build_info_table`. 
+
+## `_build_cube_file` 
+
+This has the same functionality as `CubeFactory._build_cube_file`. It is only called upon for `make_cube`.
+
+## `_write_block` 
+
+A notable difference in the TICA version of `_write_block` is that a new header keyword called `COMMENT` must be parsed, which is stored as a `HeaderCommentaryCard` as a header. So it must be converted to a string object type before being stored in the info table. 
+
+## `_update_info_table` 
+
+## `_write_info_table` 
+
