@@ -35,6 +35,13 @@ TODO: Maybe add an example here?
 
 ## `_get_cutout`
 
+Uses the limits calculated in `_get_cutout_limits` and applies them to an input cube to generate cutouts from all the FFIs. The cutout limits are taken and assigned to the variables `xmin`, `xmax`, `ymin`, `ymax` to denote the upper and lower limits for each axis.
+
+The transposed cube is of shape (nCols, nRows, nFFIs, 2) where nCols represents the number of columns an image contains, nRows contain the number of rows an image contains, and 2 represents the science axis and error axis of the cube. nCols and nRows are taken and assigned to the `xmax_cube` and `ymax_cube` variables, respectively.
+
+For edge cases where `xmin` and `ymin` may land below 0 or `xmax` and `ymax` may land beyond the respective dimension of the array, padding must be added to the pixels to make the cutout the requested size. To do this, an empty array of shape `(3, 2)` called `padding` is assigned. For a given case, a tuple element in the array is populated with the appropriate padding width (how much the script needs to pad onto the cutout). If there is no padding necessary, this `padding` array will remain empty (only have zeros) and the padding logic will be skipped. If there is any non-zero value in the `padding` array, the padding logic will run, and the cutout will be padded with NaNs in the appropriate areas using `np.pad`.
+
+
 ## `_get_full_cutout_wcs`
 
 This method takes `cube_wcs` (i.e. the WCS of the middle FFI), converts it to header format, and assigns it to the variable `wcs_header`. In this new WCS header, the `CRPIX1` and `CRPIX2` values are subtracted by the calculated LOWER limit in the X and Y direction. From here the physical WCS keywords and keyword values are added. You can read more about these keywords in [NASA's FITS Standard Keyword Dictionary](https://heasarc.gsfc.nasa.gov/docs/fcg/standard_dict.html). [VERIFY:] `CRVAL1P` and `CRVAL2P` represent the coordinate values of our reference point in X and Y (respectively), and not the array location (like `CRPIX1` and `CRPIX2`), so `1` is added back to these values to remove the NumPy indexing.
