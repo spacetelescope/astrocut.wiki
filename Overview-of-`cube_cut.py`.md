@@ -22,11 +22,17 @@ TODO: Maybe add an example here?
 
 ## `_get_full_cutout_wcs`
 
-This method takes `cube_wcs` (i.e. the WCS of the middle FFI), converts it to header format, and assigns it to the variable `wcs_header`. In this new WCS header, the `CRPIX1` and `CRPIX2` values are replaced with the calculated LOWER limit in the X and Y direction. From here the physical WCS keywords and keyword values are added. You can read more about these keywords in [NASA's FITS Standard Keyword Dictionary](https://heasarc.gsfc.nasa.gov/docs/fcg/standard_dict.html). [VERIFY:] `CRVAL1P` and `CRVAL2P` represent the coordinate values of our reference point in X and Y (respectively), and not the array location (like `CRPIX1` and `CRPIX2`), so `1` is added back to these values to remove the NumPy indexing.
+This method takes `cube_wcs` (i.e. the WCS of the middle FFI), converts it to header format, and assigns it to the variable `wcs_header`. In this new WCS header, the `CRPIX1` and `CRPIX2` values are subtracted by the calculated LOWER limit in the X and Y direction. From here the physical WCS keywords and keyword values are added. You can read more about these keywords in [NASA's FITS Standard Keyword Dictionary](https://heasarc.gsfc.nasa.gov/docs/fcg/standard_dict.html). [VERIFY:] `CRVAL1P` and `CRVAL2P` represent the coordinate values of our reference point in X and Y (respectively), and not the array location (like `CRPIX1` and `CRPIX2`), so `1` is added back to these values to remove the NumPy indexing.
 
 Once these headers are declared and values are assigned to them, `wcs_header` is returned as a WCS object.
 
 ## `_fit_cutout_wcs`
+
+100 evenly-spread pixels are selected across the entire array of each FFI to be used for the WCS matching process. The method begins by determining the step-size used to select these pixels such that they are all evenly spread across the CCD. To do this, a `while` loop is created that incrementally increases the step size `i` such that each step taken across the X and Y dimensions will collect a total of 100 pixels across the image that will then be used for the WCS matching. 
+
+Once the `i` is determined, the X coordinates and Y coordinates of each of these pixels is determined, and assigned to the variables `xvals` and `yvals`, respectively. The `xvals` and `yvals` are determined by worked backwards and forward from the mid-way point of the axis in question. So for example, when finding the X coordinates, the script works backwards from the mid-way point, i.e. `2078//2` to `-1` in steps of `-i` (negative because we are going backwards). Then the script works forwards from the mid-way point up to the entire width of the image, in steps of `i`, to find the remaining half of the X coordinates. The same process is repeated for the corresponding Y coordinates. 
+
+
 
 ## `_get_cutout_wcs_dict`
 
