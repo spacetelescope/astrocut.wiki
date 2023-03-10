@@ -39,8 +39,13 @@ Uses the limits calculated in `_get_cutout_limits` and applies them to an input 
 
 The transposed cube is of shape (nCols, nRows, nFFIs, 2) where nCols represents the number of columns an image contains, nRows contain the number of rows an image contains, and 2 represents the science axis and error axis of the cube. nCols and nRows are taken and assigned to the `xmax_cube` and `ymax_cube` variables, respectively.
 
+The cutout is taken by indexing with `xmin`, `xmax`, `ymin`, `ymax` on the transposed cube. This portion of the cube is then transposed along the longest axis, indexed at `0` for science and assigned the variable `img_cutout`, then indexed at `1` for error and assigned the variable `uncert_cutout`. Note that the TICA pipeline which produces the TICA products does not propagate errors, so the error axis will always remain empty, and therefore, the ERROR column in the output cutout target pixel file can be ignored. 
+
+The aperture array that will live in the third extension (`EXT=2`) of the cutout target pixel file is created in the next step and filled with `1`s. 
+
 For edge cases where `xmin` and `ymin` may land below 0 or `xmax` and `ymax` may land beyond the respective dimension of the array, padding must be added to the pixels to make the cutout the requested size. To do this, an empty array of shape `(3, 2)` called `padding` is assigned. For a given case, a tuple element in the array is populated with the appropriate padding width (how much the script needs to pad onto the cutout). If there is no padding necessary, this `padding` array will remain empty (only have zeros) and the padding logic will be skipped. If there is any non-zero value in the `padding` array, the padding logic will run, and the cutout will be padded with NaNs in the appropriate areas using `np.pad`.
 
+The method then returns all the new arrays: the image cutout, the error cutout, and the aperture array.
 
 ## `_get_full_cutout_wcs`
 
