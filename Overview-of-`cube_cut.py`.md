@@ -33,6 +33,8 @@ This method begins by taking the input coordinates of a target and converting it
 
 TODO: Maybe add an example here? 
 
+## `_get_cutout`
+
 ## `_get_full_cutout_wcs`
 
 This method takes `cube_wcs` (i.e. the WCS of the middle FFI), converts it to header format, and assigns it to the variable `wcs_header`. In this new WCS header, the `CRPIX1` and `CRPIX2` values are subtracted by the calculated LOWER limit in the X and Y direction. From here the physical WCS keywords and keyword values are added. You can read more about these keywords in [NASA's FITS Standard Keyword Dictionary](https://heasarc.gsfc.nasa.gov/docs/fcg/standard_dict.html). [VERIFY:] `CRVAL1P` and `CRVAL2P` represent the coordinate values of our reference point in X and Y (respectively), and not the array location (like `CRPIX1` and `CRPIX2`), so `1` is added back to these values to remove the NumPy indexing.
@@ -56,8 +58,6 @@ Tuples of X and Y coordinates for each pixel are then created by taking the cros
 The best fit linear WCS is then calculated using the the X and Y values from `pix_inds` and the matched sky coordinates calculated in the previous step. This WCS object is then stored as the `cutout_wcs` attribute.
 
 Finally, the quality of fit is determined by taking ALL of the pixels in the FFI, converting their coordinates to sky coordinates using both the `cutout_wcs` from `_get_full_cutout_wcs` and the `linear_wcs` from this method, and determining the degree of separation between the coordinates. The variance is then calculated by taking the square root of the sum of the distances squared (i.e. `sigma = np.sqrt(sum(dists.value**2))`). This value is stored in the `cutout_wcs_fit` dictionary under the keyword `'WCS_SIG'`. The largest calculated separation is stored in the same dictionary under `'WCS_MSEP'`.
-
-## `_get_cutout`
 
 ## `_update_primary_header`
 
