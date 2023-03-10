@@ -1,10 +1,12 @@
 # Introduction
 
-This wiki page will walk you through the functionality of `cube_cut.py`'s classes
+This `cube_cut.py` script houses a single class: `CutoutFactory`. The class is written to read a cube file generated from either `TicaCubeFactory` or `CubeFactory` and generate cutouts of a designated size, centered around a designated pair of coordinates. Because of the nature of the TESS mission and how it operates by taking observations of sections of the sky incrementally over time, the TESS science products will contain image data that may or may not have your target centered in the field of view, and/or may contain data that is not useful or relevant to your science. This can make analysis difficult when working with the full CCD images of these TESS observations. 
+
+The advantage of creating cutouts out of these images is it will make science easier by centering your target to the field of view so it is easily identifiable. The cutouts are stacked along the time axis and aligned with the WCS solutions provided by `CutoutFactory`, so flux/error values can therefore be extracted easily to generate light curve plots. Users working with moving targets can also benefit from the `CutoutFactory` functionality as it supports making cutout files for moving targets from mission-delivered SPOC cubes (TICA is not yet available at the time this is written).
 
 # CutoutFactory 
 
-The `CutoutFactory` class takes in a TESS observation cube (of product type SPOC or TICA) and outputs a cutout file formatted similarly to a TESS target pixel file. The cutout file contains cutouts of the FFIs from the cube stack. The main method of `CutoutFactory` is `cube_cut`. 
+The `CutoutFactory` class takes in a TESS observation cube (of product type SPOC or TICA) and outputs a cutout file formatted similarly to a TESS target pixel file, with the image data stored in the second extension of the HDU list. The cutout file contains cutouts of the FFIs from the cube stack, with the designated target centered in the frame. The main method of `CutoutFactory` is `cube_cut`. 
 
 ## `__init__`
 
