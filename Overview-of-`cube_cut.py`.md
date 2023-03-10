@@ -36,6 +36,10 @@ The script ensures that the last index in `xvals` and `yvals` is `x - 1` and `y 
 
 Tuples of X and Y coordinates for each pixel are then created by taking the cross product of the `xvals` and `yvals` lists. These tuples are then assigned to the variable `pix_inds`. These pixel coordinates are then converted to sky coordinates (in degrees) using the cutout WCS solutions from `_get_full_cutout_wcs` and `astropy.coordinates.SkyCoord`. 
 
+The best fit linear WCS is then calculated using the the X and Y values from `pix_inds` and the matched sky coordinates calculated in the previous step. This WCS object is then stored as the `cutout_wcs` attribute.
+
+Finally, the quality of fit is determined by taking ALL of the pixels in the FFI, converting their coordinates to sky coordinates using both the `cutout_wcs` from `_get_full_cutout_wcs` and the `linear_wcs` from this method, and determining the degree of separation between the coordinates. The variance is then calculated by taking the square root of the sum of the distances squared (i.e. `sigma = np.sqrt(sum(dists.value**2))`). This value is stored in the `cutout_wcs_fit` dictionary under the keyword `'WCS_SIG'`. The largest calculated separation is stored in the same dictionary under `'WCS_MSEP'`.
+
 ## `_get_cutout_wcs_dict`
 
 ## `_get_cutout`
