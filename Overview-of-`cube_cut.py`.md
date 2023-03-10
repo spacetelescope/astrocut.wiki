@@ -12,9 +12,13 @@ This method declares an attribute called `img_kwds` which contains image header 
 
 ## `_parse_table_info`
 
-For the WCS alignment, the FFI in the middle of the FFI stack is selected to be the reference image from which the WCS information is taken. In this method, the middle FFI is selected, and its WCS information is extracted and assigned to the attribute `cube_wcs`. The image header keywords from this FFI are also taken and assigned to the respective keywords in the `img_kwds` attribute.
+For the WCS alignment, the FFI in the middle of the FFI stack is selected to be the reference image from which the WCS information is taken. In this method, the middle FFI is selected, and its WCS information is extracted and assigned to the attribute `cube_wcs`. The image header keywords from this FFI are also taken and stored in the `img_kwds` attribute.
 
 ## `_get_cutout_limits`
+
+This method begins by taking the input coordinates of a target and converting it to pixel coordinates using the WCS information extracted from the middle FFI in `_parse_table_info`. Then, for each axis (rows and columns), it gets the limit by taking the center pixel coordinates of a target, subtracting by `1` ([VERIFY:] because the center pixel coordinates are returned in 1-up), then adding and subtracting by 1/2 the cutout size requested for that axis (`dim`) to get the upper and lower limits, respectively.
+
+TODO: Maybe add an example here? 
 
 ## `_get_full_cutout_wcs`
 
