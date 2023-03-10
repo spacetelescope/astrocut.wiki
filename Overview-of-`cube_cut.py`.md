@@ -56,7 +56,11 @@ In addition, some keywords are derived from other keywords in this step. For exa
 
 ## `_add_img_kwds`
 
+Image keywords are added to the table header. Some keywords are ignored due to being specific to a single-FFI and thus rendering the information un-helpful.
+
 ## `_apply_header_inherit`
+
+In this method, the primary header from the cube HDU list is copied and applied to the headers in the other 2 extensions of the cutout file. All header keywords and keyword values are included.
 
 ## `_build_tpf`
 
