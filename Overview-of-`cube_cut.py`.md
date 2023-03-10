@@ -16,7 +16,7 @@ For the WCS alignment, the FFI in the middle of the FFI stack is selected to be 
 
 ## `_get_cutout_limits`
 
-This method begins by taking the input coordinates of a target and converting it to pixel coordinates using the WCS information extracted from the middle FFI in `_parse_table_info`. Then, for each axis (rows and columns), it gets the limit by taking the center pixel coordinates of a target, subtracting by `1` ([VERIFY:] because the center pixel coordinates are returned in 1-up), then adding and subtracting by 1/2 the cutout size requested for that axis (`dim`) to get the upper and lower limits, respectively.
+This method begins by taking the input coordinates of a target and converting it to pixel coordinates using the WCS information extracted from the middle FFI in `_parse_table_info`. Then, for each axis (rows and columns), it gets the limit by taking the center pixel coordinates of a target, subtracting by `1` [VERIFY:] to be in accordance with NumPy's zero-indexing, then adding and subtracting by 1/2 the cutout size requested for that axis (`dim`) to get the upper and lower limits, respectively.
 
 TODO: Maybe add an example here? 
 
