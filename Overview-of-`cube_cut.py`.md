@@ -22,6 +22,10 @@ TODO: Maybe add an example here?
 
 ## `_get_full_cutout_wcs`
 
+This method takes `cube_wcs` (i.e. the WCS of the middle FFI), converts it to header format, and assigns it to the variable `wcs_header`. In this new WCS header, the `CRPIX1` and `CRPIX2` values are replaced with the calculated LOWER limit in the X and Y direction. From here the physical WCS keywords and keyword values are added. You can read more about these keywords in [NASA's FITS Standard Keyword Dictionary](https://heasarc.gsfc.nasa.gov/docs/fcg/standard_dict.html). [VERIFY:] `CRVAL1P` and `CRVAL2P` represent the coordinate values of our reference point in X and Y (respectively), and not the array location (like `CRPIX1` and `CRPIX2`), so `1` is added back to these values to remove the NumPy indexing.
+
+Once these headers are declared and values are assigned to them, `wcs_header` is returned as a WCS object.
+
 ## `_fit_cutout_wcs`
 
 ## `_get_cutout_wcs_dict`
