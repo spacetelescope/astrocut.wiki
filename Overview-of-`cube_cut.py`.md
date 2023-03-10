@@ -42,6 +42,8 @@ Finally, the quality of fit is determined by taking ALL of the pixels in the FFI
 
 ## `_get_cutout_wcs_dict`
 
+The cutouts WCS keywords are created and stored in an empty dictionary called `cutout_wcs_dict`, which serves to house all the WCS information for the cutouts. The reason this new dictionary is created instead of using the information from `cutout_wcs` is because information will have to be updated and new information will have to be stored when the WCS solutions get recalculated for the new cutouts in the following step.
+
 ## `_get_cutout`
 
 ## `_update_primary_header`
