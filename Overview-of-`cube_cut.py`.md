@@ -6,7 +6,18 @@ The advantage of creating cutouts out of these images is it will make science ea
 
 # CutoutFactory 
 
-The `CutoutFactory` class takes in a TESS observation cube (of product type SPOC or TICA) and outputs a cutout file formatted similarly to a TESS target pixel file, with the image data stored in the second extension of the HDU list. The cutout file contains cutouts of the FFIs from the cube stack, with the designated target centered in the frame. The main method of `CutoutFactory` is `cube_cut`. 
+The `CutoutFactory` class takes in a TESS observation cube (of product type SPOC or TICA) and outputs a cutout file formatted similarly to a TESS target pixel file, with the image data stored in the second extension (`EXT=1`) of the HDU list. See the [Astrocut documentation](https://astrocut.readthedocs.io/en/latest/astrocut/file_formats.html#target-pixel-files) for more information on the cutout target pixel file format. The cutout file contains cutouts of the FFIs from the cube stack, with the designated target centered in the frame. The main method of `CutoutFactory` is `cube_cut` which calls upon all the other methods under `CutoutFactory` to generate the cutout. The order in which all the methods are called is as follows:
+
+1. `__init__`
+2. `_parse_table_info`
+3. `_get_cutout_limits`
+4. `_get_cutout`
+5. `_get_full_cutout_wcs`
+6. `_fit_cutout_wcs`
+7. `_get_cutout_wcs_dict`
+8. `_build_tpf`
+
+The functionality of each of these methods will be discussed briefly in the sections following. Should there be any questions/comments regarding this wiki page, please file an issue under the [Issues](https://github.com/spacetelescope/astrocut/issues) tab in this repository or contact us through the Archive Help Desk at [archive@stsci.edu](mailto:archive@stsci.edu).
 
 ## `__init__`
 
