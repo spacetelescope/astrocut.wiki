@@ -63,5 +63,3 @@ Image keywords are added to the table header. Some keywords are ignored due to b
 In this method, the primary header from the cube HDU list is copied and applied to the headers in the other 2 extensions of the cutout file. All header keywords and keyword values are included.
 
 ## `_build_tpf`
-
-## `cube_cut`
