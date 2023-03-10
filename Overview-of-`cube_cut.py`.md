@@ -26,6 +26,10 @@ This method takes `cube_wcs` (i.e. the WCS of the middle FFI), converts it to he
 
 Once these headers are declared and values are assigned to them, `wcs_header` is returned as a WCS object.
 
+## `_get_cutout_wcs_dict`
+
+The cutouts WCS keywords are created and stored in an empty dictionary called `cutout_wcs_dict`, which serves to house all the WCS information for the cutouts. The reason this new dictionary is created instead of using the information from `cutout_wcs` is because information will have to be updated and new information will have to be stored when the WCS solutions get recalculated for the new cutouts in the following step.
+
 ## `_fit_cutout_wcs`
 
 About 100 evenly-spread pixels are selected across the entire array of each FFI to be used for the WCS matching process. The method begins by determining the step-size used to select these pixels such that they are all evenly spread across the CCD. To do this, a `while` loop is created that incrementally increases the step size `i` such that each step taken across the X and Y dimensions will collect a total of 100 pixels across the image that will then be used for the WCS matching. 
@@ -40,13 +44,13 @@ The best fit linear WCS is then calculated using the the X and Y values from `pi
 
 Finally, the quality of fit is determined by taking ALL of the pixels in the FFI, converting their coordinates to sky coordinates using both the `cutout_wcs` from `_get_full_cutout_wcs` and the `linear_wcs` from this method, and determining the degree of separation between the coordinates. The variance is then calculated by taking the square root of the sum of the distances squared (i.e. `sigma = np.sqrt(sum(dists.value**2))`). This value is stored in the `cutout_wcs_fit` dictionary under the keyword `'WCS_SIG'`. The largest calculated separation is stored in the same dictionary under `'WCS_MSEP'`.
 
-## `_get_cutout_wcs_dict`
-
-The cutouts WCS keywords are created and stored in an empty dictionary called `cutout_wcs_dict`, which serves to house all the WCS information for the cutouts. The reason this new dictionary is created instead of using the information from `cutout_wcs` is because information will have to be updated and new information will have to be stored when the WCS solutions get recalculated for the new cutouts in the following step.
-
 ## `_get_cutout`
 
 ## `_update_primary_header`
+
+This method updates the primary header with keywords to match up that of a standard TESS target pixel file, and populates empty keywords. This is the point where the cutout file keywords for TICA are modified to match with the cutout file keywords for SPOC (and therefore the TESS target pixel file keywords), and the old versions of the keywords are deleted to avoid duplicates. For example, the keywords `CAMERA` is added to the TICA header to denote which camera in the sector this FFI was taken in, and the TICA analog of `CAMERA`, aka `CAMNUM` is deleted. 
+
+In addition, some keywords are derived from other keywords in this step. For example, `DATE-OBS` is not originally available in TICA FFIs/cubes, so it is calculated by adding the `BJDREFI` keyword value to `TSTART`. 
 
 ## `_add_column_wcs`
 
