@@ -79,6 +79,8 @@ In addition, some keywords are derived from other keywords in this step. For exa
 
 ## `_add_column_wcs`
 
+Once the table HDU is created with the table filled with columns (`FLUX`, `FLUXERR`, `FFI_FILE`, etc) populated for each FFI cutout, the table HDU's header is updated with keyword descriptions for some of the keywords, and WCS information is added to the table header columns when appropriate.
+
 ## `_add_img_kwds`
 
 Image keywords are added to the table header. Some keywords are ignored due to being specific to a single-FFI and thus rendering the information un-helpful.
@@ -88,3 +90,9 @@ Image keywords are added to the table header. Some keywords are ignored due to b
 In this method, the primary header from the cube HDU list is copied and applied to the headers in the other 2 extensions of the cutout file. All header keywords and keyword values are included.
 
 ## `_build_tpf`
+
+This method builds the actual cutout target pixel file (tpf) and adds header keywords + formats it to match that of a TESS target pixel file. It begins by updating the primary header of the cube file, then it starts building out the binary table in extension 1 which will house the actual data. It adds columns such as `TIME`, `FLUX`, `FLUX_ERR`, and `FFI_FILE`, with each row being populated by the corresponding data for a single FFI cutout. Each column is then appended to an empty list called `cols` which is then turned into a binary table object called `table_hdu`, and its header is populated with WCS information (`_add_column_wcs`), relevant image keywords (`_add_img_kwds`), etc. 
+
+The aperture HDU is then built, with the data unit being a 2d array the same size as the requested cutouts. Extra keywords are added to the aperture HDU, including the goodness of fit calculated by `_fit_cutout_wcs`.
+
+Lastly, the cutout HDU list is built using the primary HDU, table HDU, and aperture HDU. 
