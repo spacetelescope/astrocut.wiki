@@ -1,6 +1,6 @@
 # Introduction
 
-The `make_cube.py` script houses two classes: `CubeFactory` and `TicaCubeFactory`. Both of these classes serve to generate a cube from a batch of TESS full frame images (FFIs) that correspond to a single TESS sector/camera/CCD observation. There are two different product (FFI) types that you can generate cubes from that are structurally different, which is why there is one class for each FFI type: `CubeFactory` will allow you to generate a cube from a batch of mission-delivered FFIs (SPOC FFIs) and `TicaCubeFactory` will allow you to generate a cube from a batch of TESS Image CAlibrator FFIs (TICA High-Level Science Product FFIs). There are advantages to using each type, which are outlined in the TESSCut API documentation. This wiki page will walk you through the `make_cube.py` functionality 
+The `make_cube.py` script houses two classes: `CubeFactory` and `TicaCubeFactory`. Both of these classes serve to generate a cube from a batch of TESS full frame images (FFIs) that correspond to a single TESS sector/camera/CCD observation. There are two different product (FFI) types that you can generate cubes from that are structurally different, which is why there is one class for each FFI type: `CubeFactory` will allow you to generate a cube from a batch of Mission-delivered FFIs (SPOC FFIs) and `TicaCubeFactory` will allow you to generate a cube from a batch of TESS Image CAlibrator FFIs (TICA High-Level Science Product FFIs). There are advantages to using each type, which are outlined in the TESSCut API documentation. This wiki page will walk you through the `make_cube.py` functionality 
 
 ![image](https://user-images.githubusercontent.com/32107699/224430543-0ca28383-89a8-42f1-b071-24933a56ee44.png)
 
@@ -39,7 +39,7 @@ Once the column objects are defined, they are appended to a `cols` list which is
 
 ## `_build_cube_file`
 
-This method builds the cube file and writes it into a file with the name designated via the `cube_file` argument in the call. It writes in the primary header that was created in the `_configure_cube` step, and initializes the HDU list with just the primary HDU and writes it into the file. It then creates the cube header for the image HDU, first populating the data side of the HDU with an empty cube of size `(100, 100, 10, 2)`, and then populates the header with some keywords defining the dimensions of the cube. 
+This method builds the cube file and writes it into a file with the name designated via the `cube_file` argument in the call. It writes in the primary header that was created in the `_configure_cube` step, and initializes the HDU list with just the primary HDU and writes it into the file. It then creates the cube header for the image HDU, first populating the data side of the HDU with an empty cube of size `(100, 100, 10, 2)`, and then populates the header with some keywords defining the dimensions of the cube. The SPOC pipeline does propagate errors in the production of the FFIs, so the science and error axes are both included in this cube.
 
 Next, it expands the files size so that it can accommodate all the FFIs that will be part of the cube. To do this, the total cube size (`cubesize_in_bytes`) must be calculated. The size is calculated by taking the area of the FFIs, and multiplying it by `4` which is the estimated byte size of `1` pixel. We add `2880` to this value because FITS requires all blocks to be a multiple of `2880`, and then subtract by `1` because [VERIFY:] `numpy` arrays are zero-indexed. All of that is integer divided by `2880`, and then multiplied by `2880` once again. 
 
@@ -90,7 +90,9 @@ This has the same functionality as `CubeFactory._build_info_table`.
 
 ## `_build_cube_file` 
 
-This has the same functionality as `CubeFactory._build_cube_file`. It is only called upon for `make_cube`.
+This has the same functionality as `CubeFactory._build_cube_file`, with some small differences, as noted here. It is only called upon for `make_cube`.
+
+Because the TICA pipeline which produces the TICA products does not propagate errors, the cube header created for the image HDU, is populated with an empty cube of size (100, 100, 10, 1), to contain only the science axis.
 
 ## `_write_block` 
 
